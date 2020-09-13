@@ -23,7 +23,7 @@ eclipse のメニュー:`[ファイル]-[新規]-[Maven プロジェクト]` を
 1. プロジェクト名およびロケーションの選択
     -  シンプルなプロジェクトの作成(アーキタイプ選択のスキップ)
         - ONにします
-    - 次へ <details><summary>(screenshot-1)</summary><div>![new-maven-project-1.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/9aa245e0-3938-16c9-257e-6a55c90c7063.jpeg)</div></details>
+    - 次へ <details><summary>(screenshot-1)</summary><div>![new-maven-project-1.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-maven-project-1.JPG)</div></details>
 
 2. プロジェクトの構成
     - ここでは、以下の通りに設定します。
@@ -34,14 +34,14 @@ eclipse のメニュー:`[ファイル]-[新規]-[Maven プロジェクト]` を
       アーティファクトId | **hello-spring**
       バージョン | 0.0.1-SNAPSHOT
       パッケージング | **war**
-    - 完了 <details><summary>(screenshot-2)</summary><div>![new-maven-project-2.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/3e765a3a-a980-ddd5-0140-f6046a765e5b.jpeg)</div></details>
+    - 完了 <details><summary>(screenshot-2)</summary><div>![new-maven-project-2.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-maven-project-2.JPG)</div></details>
 
 3. Maven プロジェクトの新規作成直後は以下の状態になっています。
     - JRE システム・ライブラリー [**J2SE-1.5**]
     - 動的 Web モジュールのバージョン: **2.5**
     - `Maven Java EE 構成問題`
         - `web.xml is missing and <failOnMissingWebXml> is set to true`
-    - screenshot <details><summary>(screenshot-3)</summary><div>![new-maven-project-3.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/23f9b19a-5e4d-a5d1-2d5e-2956e46bd1a9.jpeg)</div></details>
+    - screenshot <details><summary>(screenshot-3)</summary><div>![hello-spring-1.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/hello-spring-1.JPG)</div></details>
 
 ### Step 1: Java と動的 Web モジュールの設定
 Javaのバージョンと動的 Web モジュールのバージョンを変更します。
@@ -80,7 +80,7 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
 
 #### 動的 Web モジュールのバージョンを変更
 1. プロジェクトのプロパティを開き、プロジェクト・ファセットで以下を設定します。
-    - 動的 Web モジュールのバージョン: **4.0**<details><summary>(screenshot-4)</summary><div>![new-maven-project-4.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/87dd75a1-8863-f669-b975-944b51c31257.jpeg)</div></details>
+    - 動的 Web モジュールのバージョン: **4.0**<details><summary>(screenshot-4)</summary><div>![project-facet.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/project-facet.JPG)</div></details>
 
 2.  一旦、プロジェクトを閉じます(`[プロジェクトを閉じる]` を実行します)。
 3.  再度、プロジェクトを開きます(`[プロジェクトを開く]` を実行します)。
@@ -88,6 +88,7 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
 5.  以下を確認します。
     - 動的 Web モジュールのバージョン: **4.0**
     - `src/main/webapp/WEB-INF/web.xml` が作成され、上記の `Maven Java EE 構成問題` が解消されている事
+    - screenshot <details><summary>(screenshot-5)</summary><div>![hello-spring-2.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/hello-spring-2.JPG)</div></details>
 
 ### Step 2: spring-mvc + Thymeleaf の設定
 ここから、`spring-mvc` と `Thymeleaf` の為の設定です。
@@ -294,13 +295,13 @@ public class HomeController {
 
 ## 動作確認
 
-1. 新規にサーバー: `Tomcat v9.0 サーバー` を作成します。<details><summary>手順：新規サーバーの定義</summary><div>![new-maven-project-6-1.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/66fcf987-2936-a2c9-ad3e-86847567635b.jpeg)</div></details>
+1. 新規にサーバー: `Tomcat v9.0 サーバー` を作成します。<details><summary>手順：新規サーバーの定義</summary><div>![new-server-1.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-server-1.JPG)</div></details>
 
-2. 作成した Tomcat サーバーに今回作成した `hello-spring` プロジェクトを追加します。<details><summary>手順：サーバー上に構成済みのリソースを追加</summary><div>![new-maven-project-6-2.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/ec20125c-b35d-6fa2-bf4c-20321cdf4fd9.jpeg)</div></details>
+2. 作成した Tomcat サーバーに今回作成した `hello-spring` プロジェクトを追加します。<details><summary>手順：サーバー上に構成済みのリソースを追加</summary><div>![new-server-2.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-server-2.JPG)</div></details>
 
-3. Tomcat サーバーを起動します。<details><summary>手順：サーバーの開始</summary><div>![new-maven-project-6-3.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/ef19b556-4d5e-58fd-8350-60d012fa9c3c.jpeg)</div></details>
+3. Tomcat サーバーを起動します。<details><summary>手順：サーバーの開始</summary><div>![new-server-3.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-server-3.JPG)</div></details>
 
-4. ブラウザからに [http://localhost:8080/hello-spring/](http://localhost:8080/hello-spring/) にアクセスします。<details><summary>手順：ブラウザから動作確認</summary><div>![new-maven-project-7.JPG](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/696354/96913d0c-2ca6-87d2-c35f-1b8eb29dafaf.jpeg)</div></details>
+4. ブラウザからに [http://localhost:8080/hello-spring/](http://localhost:8080/hello-spring/) にアクセスします。<details><summary>手順：ブラウザから動作確認</summary><div>![new-server-4.JPG](https://raw.githubusercontent.com/wiki/sugao-anan/hello-spring/1/images/new-server-4.JPG)</div></details>
 
 ## ソース一式
 ソース一式は以下の場所にあります。
