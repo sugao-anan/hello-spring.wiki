@@ -5,7 +5,7 @@
 spring プロジェクトで、JUnit を使用する際に、最低限必要な設定のまとめです。
 本記事は、
 
-- [【spring-mvc + Thymeleaf】 eclipse で spring プロジェクトを作成する - Qiita](https://qiita.com/sugao-anan/items/26af0153195b1c368e61)
+- [【spring-mvc + Thymeleaf】 eclipse で spring プロジェクトを作成する](https://github.com/sugao-anan/hello-spring/wiki/create-new-project)
 
 の続きです。
 
