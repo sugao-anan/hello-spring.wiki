@@ -134,6 +134,12 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
   		<artifactId>thymeleaf-spring5</artifactId>
   		<version>${org.thymeleaf.version}</version>
   	</dependency>
+  	<!-- #3 -->
+  	<dependency>
+  		<groupId>org.slf4j</groupId>
+  		<artifactId>slf4j-simple</artifactId>
+  		<version>1.7.25</version>
+  	</dependency>
   </dependencies>
 </project>
 ```
@@ -152,6 +158,7 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
     ----:|------------ | ------------- | ------------- | -------------
     1 | org.springframework | [spring-webmvc](https://mvnrepository.com/artifact/org.springframework/spring-webmvc) | ${org.springframework.version} | (compile)
     2 | org.thymeleaf | [thymeleaf-spring5](https://mvnrepository.com/artifact/org.thymeleaf/thymeleaf-spring5) | ${org.thymeleaf.version} | (compile)
+    3 | org.slf4j | [slf4j-simple](https://mvnrepository.com/artifact/org.slf4j/slf4j-simple) | 1.7.25 | (compile)
 
 #### web.xml
 
@@ -214,7 +221,7 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
     http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
   <!-- (1) コンポーネントスキャン -->
-  <context:component-scan base-package="com.example.demo" />
+  <context:component-scan base-package="com.example.demo.app" />
 
   <!-- (2) -->
   <mvc:annotation-driven />
@@ -234,6 +241,9 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
   <mvc:view-resolvers>
     <bean class="org.thymeleaf.spring5.view.ThymeleafViewResolver">
       <property name="templateEngine" ref="templateEngine" />
+      <property name="characterEncoding" value="UTF-8" />
+      <property name="forceContentType" value="true" />
+      <property name="contentType" value="text/html;charset=UTF-8" />
     </bean>
   </mvc:view-resolvers>
 
@@ -252,10 +262,10 @@ Javaのバージョンと動的 Web モジュールのバージョンを変更�
 ### Step 3: サンプルコードを追加
 サンプルの controller と view のコードを追加します。
 
-<details><summary>controller</summary><div>
+<details><summary>controller: src/main/java/com/example/demo/app/welcome/HomeController.java</summary><div>
 
-``` java:src/main/java/com/example/demo/HomeController.java
-package com.example.demo;
+``` java:src/main/java/com/example/demo/app/welcome/HomeController.java
+package com.example.demo.app.welcome;
 
 import java.util.Date;
 
@@ -268,17 +278,17 @@ public class HomeController {
 
 	@GetMapping(value="/")
 	private String home(Model model) {
-		model.addAttribute("message", "hello springframework.");
+		model.addAttribute("message", "hello springframework."+"[こんにちは春]");
 		model.addAttribute("time", new Date());
-		return "home";
+		return "welcome/home";
 	}
 }
 ```
 </div></details>
 
-<details><summary>view</summary><div>
+<details><summary>view: src/main/webapp/WEB-INF/views/welcome/home.html</summary><div>
 
-``` html:src/main/webapp/WEB-INF/views/home.html
+``` html:src/main/webapp/WEB-INF/views/welcome/home.html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -288,6 +298,7 @@ public class HomeController {
 <body>
 	<h1 th:text="${message}"></h1>
 	<p th:text="${time}"></p>
+	<p>あいうえお</p>
 </body>
 </html>
 ```
@@ -306,7 +317,7 @@ public class HomeController {
 ## ソース一式
 ソース一式は以下の場所にあります。
 
-- [https://github.com/sugao-anan/hello-spring/releases/tag/v0.1.0.0](https://github.com/sugao-anan/hello-spring/releases/tag/v0.1.0.0)
+- [https://github.com/sugao-anan/hello-spring/releases/tag/v0.1.0.1](https://github.com/sugao-anan/hello-spring/releases/tag/v0.1.0.1)
 
 ## 参考にしたサイト
 
